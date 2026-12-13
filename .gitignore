@@ -1,0 +1,16 @@
+src/Heartcore.Api/appsettings.Development.json
+src/Heartcore.Api/bin/
+src/Heartcore.Api/obj/
+src/Heartcore.Api/appsettings.Development.json
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.dotnet-home/
+.nuget-packages/
+heartcore.stdout.log
+heartcore.stderr.log
+.ollama-models/
+.ollama-serve*.log
+.ollama-serve*.err.log

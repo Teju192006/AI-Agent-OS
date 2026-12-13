@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b11" />
+  <meta name="description" content="Heartcore OS launcher for AI chat, model management, analytics, and system settings." />
+  <title>Heartcore OS</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="os-statusbar" id="osStatusbar">
+    <button class="os-clock" id="osClock" aria-label="Open notifications">9:41</button>
+    <div class="os-status-right"><span class="os-status-label" id="osStatusLabel">HEARTCORE OS</span><span aria-hidden="true">◉</span><span aria-hidden="true">▰</span><button id="quickSettingsToggle" aria-label="Open quick settings" title="Quick settings">⌄</button></div>
+  </div>
+
+  <main class="os-home-screen" id="homeScreen">
+    <div class="home-wallpaper-glow"></div>
+    <header class="home-header"><div><span class="home-kicker">SUNDAY · HEARTCORE SYSTEM</span><h1 id="homeGreeting">Good evening</h1><p>Your AI workspace is ready.</p></div><button class="home-avatar" data-open-app="settings" aria-label="Open settings">T</button></header>
+    <section class="home-widget-grid" aria-label="System overview">
+      <article class="home-widget heart-widget"><div class="widget-label"><span>♡</span> HEARTCORE CORE <i class="widget-live"></i></div><b id="homeCoreStatus">Connecting…</b><p id="homeCoreDetail">Checking local AI services</p><button class="widget-action" data-open-app="chat">Open Heartcore <span>↗</span></button></article>
+      <article class="home-widget model-widget"><div class="widget-label">MODEL NETWORK</div><div class="model-count-line"><strong id="homeModelCount">0</strong><span>models ready</span></div><div class="widget-model-track"><i id="homeModelProgress"></i></div><p id="homeModelDetail">Provider readiness</p><button class="widget-link" data-open-app="models">Manage models ↗</button></article>
+      <article class="home-widget time-widget"><div class="widget-label">TODAY</div><strong class="home-date" id="homeDate">--</strong><p>One workspace for your AI tools.</p><button class="widget-link" data-open-app="analytics">View activity ↗</button></article>
+    </section>
+    <section class="launcher-section"><div class="launcher-heading"><div><span class="home-kicker">YOUR WORKSPACE</span><h2>Apps</h2></div><button class="drawer-button" id="openAppDrawer">All apps <span>⠿</span></button></div>
+      <div class="launcher-app-grid">
+        <button class="launcher-app" data-open-app="chat"><span class="app-icon app-icon-heart">♡</span><b>Heartcore</b><small>AI assistant</small></button>
+        <button class="launcher-app" data-open-app="models"><span class="app-icon app-icon-models">◈</span><b>Model center</b><small>Providers &amp; runtimes</small></button>
+        <button class="launcher-app" data-open-app="analytics"><span class="app-icon app-icon-analytics">▥</span><b>Analytics</b><small>Runs &amp; performance</small></button>
+        <button class="launcher-app" data-open-app="settings"><span class="app-icon app-icon-settings">⚙</span><b>Settings</b><small>System preferences</small></button>
+      </div>
+    </section>
+    <footer class="home-dock"><button data-open-app="chat"><span class="dock-icon app-icon-heart">♡</span><small>Heartcore</small></button><button data-open-app="models"><span class="dock-icon app-icon-models">◈</span><small>Models</small></button><button id="dockDrawer"><span class="dock-icon drawer-icon">⠿</span><small>Apps</small></button><button data-open-app="settings"><span class="dock-icon app-icon-settings">⚙</span><small>Settings</small></button></footer>
+    <div class="home-indicator"><i></i></div>
+  </main>
+
+  <section class="os-app-panel" id="osAppPanel" hidden aria-live="polite"></section>
+  <section class="os-overlay quick-panel" id="quickPanel" hidden aria-label="Quick settings">
+    <div class="overlay-heading"><div><span class="home-kicker">HEARTCORE SYSTEM</span><h2>Quick settings</h2></div><button class="overlay-close" data-close-overlay aria-label="Close">×</button></div>
+    <div class="quick-grid"><button class="quick-tile" data-setting-toggle="dark"><span>◐</span><b>Dark theme</b><small>Interface appearance</small></button><button class="quick-tile" data-setting-toggle="motion"><span>〰</span><b>Reduce motion</b><small>Accessibility</small></button><button class="quick-tile" data-setting-toggle="notifications"><span>♧</span><b>Notifications</b><small>Heartcore alerts</small></button><button class="quick-tile" data-open-app="models"><span>◈</span><b>AI models</b><small>Provider status</small></button></div>
+    <div class="quick-footer"><span id="networkState">Browser connectivity: checking…</span><button data-open-app="settings">Open settings ⚙</button></div>
+  </section>
+  <section class="os-overlay notification-panel" id="notificationPanel" hidden aria-label="Notifications">
+    <div class="overlay-heading"><div><span class="home-kicker">NOTIFICATION CENTER</span><h2>Notifications</h2></div><button class="overlay-close" data-close-overlay aria-label="Close">×</button></div><div id="notificationList" class="notification-list"></div><button class="clear-notifications" id="clearNotifications">Clear notifications</button>
+  </section>
+  <section class="os-overlay app-drawer" id="appDrawer" hidden aria-label="App drawer">
+    <div class="overlay-heading"><div><span class="home-kicker">HEARTCORE OS</span><h2>All apps</h2></div><button class="overlay-close" data-close-overlay aria-label="Close">×</button></div><div class="drawer-app-grid"><button data-open-app="chat"><span class="app-icon app-icon-heart">♡</span><b>Heartcore</b></button><button data-open-app="models"><span class="app-icon app-icon-models">◈</span><b>Model center</b></button><button data-open-app="analytics"><span class="app-icon app-icon-analytics">▥</span><b>Analytics</b></button><button data-open-app="settings"><span class="app-icon app-icon-settings">⚙</span><b>Settings</b></button></div>
+  </section>
+
+  <div class="app-shell" id="chatAppShell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Heartcore chat home"><span class="brand-mark"><i></i><i></i><i></i></span><span><b>HEARTCORE</b><small>AGENT OS · CHAT</small></span></a>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
+      <div class="side-label">WORKSPACE</div>
+      <a class="side-link active" href="#chat"><span>▤</span> Chat</a>
+      <a class="side-link" href="#models"><span>◈</span> Connected models <span class="side-count" id="modelCount">—</span></a>
+      <a class="side-link" href="#how-it-works"><span>⌘</span> Heartcore core</a>
+      <div class="side-label recent-label">RECENT</div>
+      <div class="recent-list" id="recentList"><button class="recent-item selected"><span>◌</span> New conversation</button></div>
+      <div class="sidebar-bottom"><div class="core-status"><span class="status-light" id="statusLight"></span><div><b id="serviceStatus">Checking Heartcore</b><small id="serviceAddress">127.0.0.1:5180</small></div><button id="refreshStatus" title="Refresh status">↻</button></div><div class="sidebar-foot">PRIVATE LOCAL SESSION</div></div>
+    </aside>
+
+    <main id="chat">
+      <header class="topbar"><div class="crumb"><button class="system-nav-home" data-home title="Return to Heartcore OS home">⌂ OS Home</button><span class="crumb-mark">♡</span> Heartcore <span class="slash">/</span> <b>Chat</b></div><div class="topbar-right"><span class="secure-label"><i></i> Local service</span><button class="profile" title="Personal workspace">T</button></div></header>
+      <div class="chat-layout">
+        <section class="conversation" aria-label="Chat conversation">
+          <div class="conversation-scroll" id="conversationScroll">
+            <div class="welcome" id="welcome">
+              <div class="welcome-emblem"><span class="brand-mark large"><i></i><i></i><i></i></span></div>
+              <div class="welcome-kicker">YOUR PERSONAL AI CORE</div>
+              <h1>One chat. Every model.</h1>
+              <p>Ask Heartcore anything. It sends your prompt to the models you choose and brings their answers together here.</p>
+              <div class="suggestions"><button class="suggestion" data-prompt="Help me plan a personal AI operating system, one practical stage at a time."><span>✳</span><b>Plan an AI operating system</b><small>Turn the big idea into buildable steps</small><i>↗</i></button><button class="suggestion" data-prompt="Compare the strengths and tradeoffs of the connected models for this task."><span>◈</span><b>Compare my models</b><small>See different approaches side by side</small><i>↗</i></button><button class="suggestion" data-prompt="Explain how parallel AI model orchestration works in simple terms."><span>⌘</span><b>Explain Heartcore</b><small>Understand the engine behind this chat</small><i>↗</i></button></div>
+              <div class="welcome-note"><span>✦</span> Each model responds independently. Heartcore keeps the answers attributed to their source.</div>
+            </div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+          </div>
+          <div class="composer-wrap">
+          <div class="selected-model-bar"><label class="mode-control"><span class="bar-label">MODE</span><select id="modeSelect" aria-label="Chat mode"><option value="general">Balanced chat</option><option value="ml-dl">AI · ML · deep learning</option><option value="agentic">Agentic plan</option><option value="explainable">Explainable</option></select></label><span class="bar-divider"></span><span class="bar-label">SEND TO</span><div class="model-toggles" id="modelToggles"><span class="loading-models">Loading models…</span></div><button class="select-all" id="selectAll" hidden>All ready</button></div>
+            <form id="chatForm" class="composer-form"><label for="promptInput" class="sr-only">Message Heartcore</label><textarea id="promptInput" rows="1" placeholder="Message Heartcore…" maxlength="12000" disabled></textarea><div class="composer-bottom"><span class="composer-hint" id="composerHint">Start Heartcore to load your connected models</span><div class="composer-actions"><span class="composer-shortcut">Enter to send</span><button id="sendButton" class="send-button" aria-label="Send message" disabled><span>↑</span></button></div></div></form>
+            <div class="disclaimer">Heartcore routes requests to the providers you configure. Review provider privacy settings before sending sensitive information.</div>
+          </div>
+        </section>
+
+        <aside class="model-rail" id="models"><div class="rail-heading"><div><div class="rail-kicker">HEARTCORE CORE</div><h2>Six-layer pipeline</h2></div><span class="live-pill"><i></i> LIVE</span></div><p class="rail-description">The orchestration path used for every chat turn.</p><div class="scroll-signal" id="conversationProgress" role="progressbar" aria-label="Chat scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="signal-caption"><span>CONVERSATION FLOW</span><b id="scrollReadout">0%</b></div><div class="signal-track"><i id="scrollProgress"></i></div></div><div class="layers-list" id="layersList"><div class="layer-step"><span class="layer-number">01</span><div><b>NLP &amp; context</b><small>Prompt and chat history</small></div><i class="layer-state done"></i></div><div class="layer-step"><span class="layer-number">02</span><div><b>Intent routing</b><small>Lightweight task hint</small></div><i class="layer-state done"></i></div><div class="layer-step"><span class="layer-number">03</span><div><b>ML &amp; deep learning</b><small>Provider model inference</small></div><i class="layer-state provider"></i></div><div class="layer-step"><span class="layer-number">04</span><div><b>Generative LLMs</b><small>Parallel model calls</small></div><i class="layer-state done"></i></div><div class="layer-step"><span class="layer-number">05</span><div><b>Agentic orchestration</b><small>Optional planning mode</small><i class="layer-state"></i></div></div><div class="layer-step"><span class="layer-number">06</span><div><b>Explainability</b><small>Attribution and telemetry</small><i class="layer-state done"></i></div></div></div><div class="models-heading"><b>Connected LLMs</b><span id="railModelCount">0 ready</span></div><div class="rail-models" id="railModels"><div class="rail-empty">Configure OpenAI, Claude, Gemini, or compatible endpoints.</div></div><div class="rail-footer" id="how-it-works"><span class="footer-icon">♡</span><div><b>Heartcore orchestrator</b><p>It classifies the request, calls your selected providers concurrently, then returns attributed answers and a run trace.</p></div></div></aside>
+      </div>
+    </main>
+  </div>
+  <template id="userMessageTemplate"><article class="message user-message"><div class="message-avatar user-avatar">T</div><div class="message-body"><div class="message-meta"><b>You</b><time></time></div><div class="user-bubble"></div></div></article></template>
+  <template id="assistantTurnTemplate"><section class="assistant-turn"><div class="turn-heading"><div class="message-avatar core-avatar">♡</div><div class="turn-heading-copy"><b>Heartcore responses</b><span class="turn-meta"></span></div><button class="copy-all">Copy all</button></div><div class="response-grid"></div><details class="trace-panel"><summary>Explain this run</summary><div class="trace-list"></div></details></section></template>
+  <script src="/vendor/gsap.min.js" defer></script>
+  <script src="/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
